@@ -1,0 +1,94 @@
+
+@model List<ASPCoreFirstApp.Models.Movie>
+
+@{
+    ViewData["Title"] = "Liste des Films";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row">
+
+        <!-- LEFT COLUMN: Movie List -->
+        <div class="col-md-6">
+            <h4>Liste des Films</h4>
+
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Image</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item..Id</td>
+
+                            <td>
+                                <a href="#"
+                                   class="movie-link"
+                                   data-id="@item.Id"
+                                   data-name="@item.Name">
+                                    @item.Name
+                                </a>
+                            </td>
+
+                            <td>
+                                <div style="width:35px;height:45px;border:1px solid #ddd;">
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- RIGHT COLUMN: Movie Details -->
+        <div class="col-md-6">
+            <h4>Détails du Film</h4>
+
+            <div class="row">
+                <div class="col-md-4" id="selectedName">
+                    @Model.FirstOrDefault()?.Name
+                </div>
+
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <h6>ID: <span id="selectedId">@Model.FirstOrDefault()?.Id</span></h6>
+
+                            <h6>Nom: <span id="selectedMovie">@Model.FirstOrDefault()?.Name</span></h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll(".movie-link").forEach(link => {
+
+            link.addEventListener("click", function (event) {
+
+                event.preventDefault();
+
+                // Get information from the clicked movie
+                let id = this.dataset.id;
+                let name = this.dataset.name;
+
+                // Update the details section
+                document.getElementById("selectedId").textContent = id;
+                document.getElementById("selectedMovie").textContent = name;
+                document.getElementById("selectedName").textContent = name;
+
+            });
+
+        });
+    </script>
+}

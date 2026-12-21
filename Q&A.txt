@@ -1,0 +1,29 @@
+#####) Q: Reprenez les actions Index, Edit et ByRelease du MovieController et réécrivez leur routage en
+utilisant des attributs plutôt que le routage conventionnel. Vérifiez si vous devez ajouter
+app.MapControllers() dans Program.cs, et expliquez son rôle par rapport à
+app.MapControllerRoute(). Comparez : quels sont les avantages et les inconvénients du routage
+1. Systèmes de routage
+public IActionResult Edit(int id)
+ {
+ return Content("Test Id" + id);
+ }
+par attributs par rapport au routage conventionnel ? Donnez au moins deux critères (lisibilité,
+granularité, maintenance, API vs vues…). 
+
+#####) Réponse:
+1) Attribute routing: 
+* les routes sont plus lisibles dans le controller.
+* plus de control sur chaque URL
+* plus flexible
+2) Conventional routing:
+* routes dans une seule place
+* suit un patron specifique qui peut le rendre plus facile
+* plus facile à maintenir quand l'application suit un patron consistant
+* moins flexible pour des URL specifiques
+
+
+#####) Q:  Pourquoi on ne peut-on pas utiliser directement @model Movie et @model List<Customer> en
+même temps sur la même vue ? Quel problème le ViewModel résout-il ? 
+#####) Réponse : 
+on ne peut pas appeler 2 modeles en meme temps , et aussi on appelle
+un modele avec les propriétés necessaires pour le view.
